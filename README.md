@@ -17,6 +17,29 @@ I build web interfaces for e-learning and e-commerce, with a focus on reusable c
 - **[E-commerce App](https://github.com/shehvb/E-commerce-app)** — A storefront with product search, product pages, a shopping cart, and a checkout flow.
 - **[Movie App](https://github.com/shehvb/Movie-app)** — A responsive movie search interface that fetches results from an API.
 
+## Coding workspace
+
+![Animated React and TypeScript workspace with a component preview](./developer-workspace.svg)
+
+<details>
+<summary>View the React component</summary>
+
+```tsx
+type Props = { name: string; stack: string };
+
+export function ProjectCard(props: Props) {
+  const { name, stack } = props;
+  return (
+    <article>
+      <h2>{name}</h2>
+      <p>{stack}</p>
+    </article>
+  );
+}
+```
+
+</details>
+
 ## Contribution snake
 
 ![Animated contribution snake, eating the busiest days first](./contribution-snake.svg)
