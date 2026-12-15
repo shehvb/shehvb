@@ -1,0 +1,166 @@
+name: Refresh contribution snake
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 4 * * *'
+  push:
+    branches: [main]
+    paths: [.github/workflows/contribution-snake.yml]
+
+permissions:
+  contents: write
+
+concurrency: contribution-snake
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the public calendar and publish the SVG
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          from base64 import b64encode
+          from datetime import date
+          from html import escape
+          from json import dumps, loads
+          from os import environ
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          PALETTE = ('#1c343c', '#274750', '#356e70', '#4ba68f', '#77e6bb')
+          LEVELS = ('NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE')
+          STEP = 18
+          TOP = 118
+          LEFT = 46
+          SECONDS = 36
+          TRAVEL = 0.90
+
+
+          def api(path, body=None, method=None):
+              request = Request('https://api.github.com' + path, method=method,
+                                data=None if body is None else dumps(body).encode(),
+                                headers={'Authorization': 'Bearer ' + environ['GH_TOKEN'],
+                                         'Accept': 'application/vnd.github+json',
+                                         'Content-Type': 'application/json',
+                                         'User-Agent': 'profile-contribution-snake'})
+              with urlopen(request, timeout=30) as response:
+                  return loads(response.read())
+
+
+          def contribution_weeks(owner):
+              result = api('/graphql', {'query': '''query($login: String!) {
+                user(login: $login) { contributionsCollection { contributionCalendar {
+                  weeks { contributionDays { date contributionCount contributionLevel } }
+                } } }
+              }''', 'variables': {'login': owner}})
+              if result.get('errors') or not result.get('data', {}).get('user'):
+                  raise RuntimeError('Could not read the contribution calendar: ' + dumps(result.get('errors', [])))
+              weeks = result['data']['user']['contributionsCollection']['contributionCalendar']['weeks']
+              if not weeks or not all('contributionDays' in week for week in weeks):
+                  raise RuntimeError('GitHub returned an incomplete contribution calendar')
+              return weeks
+
+
+          def route(food):
+              # Move through the gaps so the head only touches a square when it is eaten.
+              points = [(LEFT - STEP, TOP + 3 * STEP)]
+              eaten = []
+              distance = 0
+              remaining = sorted(food, key=lambda cell: -cell[3])
+              while remaining:
+                  x, y = points[-1]
+                  brightest = remaining[0][3]
+                  target = min((cell for cell in remaining if cell[3] == brightest),
+                               key=lambda cell: abs(cell[0] - x) + abs(cell[1] - y))
+                  remaining.remove(target)
+                  tx, ty, day, count, level = target
+                  channel = STEP // 2 if y <= ty and y < TOP + 6 * STEP else -STEP // 2
+                  for nx, ny in ((x, y + channel), (tx - STEP // 2, y + channel),
+                                 (tx - STEP // 2, ty), (tx, ty)):
+                      if (nx, ny) != points[-1]:
+                          px, py = points[-1]
+                          distance += abs(px - nx) + abs(py - ny)
+                          points.append((nx, ny))
+                  eaten.append((target, distance))
+              return points, eaten, distance
+
+
+          def draw(weeks):
+              cells, month_labels = [], []
+              month = None
+              for week_index, week in enumerate(weeks):
+                  x = LEFT + STEP * week_index
+                  for entry in week['contributionDays']:
+                      day = date.fromisoformat(entry['date'])
+                      y = TOP + STEP * (day.isoweekday() % 7)
+                      cells.append((x, y, day, entry['contributionCount'], entry['contributionLevel']))
+                  if week['contributionDays']:
+                      week_start = date.fromisoformat(week['contributionDays'][0]['date'])
+                      if week_start.month != month:
+                          if not month_labels or x - month_labels[-1][0] >= 3 * STEP:
+                              month_labels.append((x, week_start.strftime('%b')))
+                              month = week_start.month
+              active = [cell for cell in cells if cell[3] > 0]
+              points, eaten, distance = route(active)
+              width = LEFT + STEP * (len(weeks) - 1) + 45
+              title = f'{sum(cell[3] for cell in active):,} contributions across {len(active)} active days'
+              end_of_travel = TRAVEL if active else 0
+              svg = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 288" role="img" aria-labelledby="title desc">
+            <title id="title">Contribution snake</title>
+            <desc id="desc">{title}. The snake eats the highest daily counts first.</desc>
+            <style>@media (prefers-reduced-motion: reduce) {{ .snake {{display:none}} .food {{opacity:1!important}} }}</style>
+            <defs><path id="route" d="M{' L'.join(f'{x} {y}' for x, y in points)}"/></defs>
+            <rect x="1" y="1" width="{width - 2}" height="286" rx="20" fill="#0e1d27" stroke="#2c5151" stroke-width="2"/>
+            <text x="38" y="52" fill="#f2f8fa" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="700">{title}</text>
+            <text x="38" y="253" fill="#b6d0d5" font-family="Segoe UI,Arial,sans-serif" font-size="17">Highest daily counts first</text>''']
+              for x, label in month_labels:
+                  svg.append(f'  <text x="{x - 6}" y="95" fill="#a0bbbf" font-family="Consolas,monospace" font-size="14">{escape(label)}</text>')
+              for x, y, *_ in cells:
+                  svg.append(f'  <rect x="{x - 6}" y="{y - 6}" width="12" height="12" rx="3" fill="{PALETTE[0]}"/>')
+              for (x, y, day, count, level), travelled in eaten:
+                  hit = travelled / distance * end_of_travel
+                  color = PALETTE[LEVELS.index(level)]
+                  svg.append(f'  <rect class="food" x="{x - 6}" y="{y - 6}" width="12" height="12" rx="3" fill="{color}"><title>{day}: {count}</title><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;{hit:.6f};{hit + .005:.6f};1" dur="{SECONDS}s" repeatCount="indefinite"/></rect>')
+              legend_x = width - 169
+              svg.append(f'  <text x="{legend_x - 47}" y="253" fill="#b6d0d5" font-family="Consolas,monospace" font-size="14">Less</text>')
+              for index, color in enumerate(PALETTE):
+                  svg.append(f'  <rect x="{legend_x + index * 17}" y="242" width="12" height="12" rx="3" fill="{color}"/>')
+              svg.append(f'  <text x="{legend_x + 91}" y="253" fill="#b6d0d5" font-family="Consolas,monospace" font-size="14">More</text>')
+              if active:
+                  for index in range(6, -1, -1):
+                      start = index * .072
+                      shape = ('<rect x="-7" y="-6" width="14" height="12" rx="5" fill="#a4f6cf"/>'
+                               '<circle cx="2.5" cy="-2.4" r="1.2" fill="#152a2c"/>'
+                               '<circle cx="2.5" cy="2.4" r="1.2" fill="#152a2c"/>') if index == 0 else (
+                               f'<circle r="{5.8 - index * .38:.2f}" fill="#77e6bb" opacity="{.95 - index * .1:.2f}"/>')
+                      svg.append(f'  <g class="snake" visibility="hidden"><set attributeName="visibility" to="visible" begin="{start:.3f}s" dur="indefinite"/>{shape}<animateMotion begin="{start:.3f}s" dur="{SECONDS}s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;1;1" keyTimes="0;{TRAVEL};1"><mpath href="#route"/></animateMotion></g>')
+              svg.append('</svg>')
+              return '\n'.join(svg) + '\n'
+
+
+          def publish(repository, svg):
+              path = f'/repos/{repository}/contents/contribution-snake.svg'
+              encoded = b64encode(svg.encode()).decode('ascii')
+              body = {'message': 'Refresh contribution snake', 'content': encoded}
+              try:
+                  existing = api(path)
+              except HTTPError as exc:
+                  if exc.code != 404:
+                      raise
+              else:
+                  if ''.join(existing.get('content', '').split()) == encoded:
+                      print('Contribution snake is current.')
+                      return
+                  body['sha'] = existing['sha']
+              api(path, body, 'PUT')
+              print('Published contribution-snake.svg')
+
+
+          if __name__ == '__main__':
+              repository = environ['GITHUB_REPOSITORY']
+              publish(repository, draw(contribution_weeks(repository.split('/')[0])))
+          PY
