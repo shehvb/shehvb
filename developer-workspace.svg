@@ -132,19 +132,19 @@
     <text x="51" y="152" text-anchor="end" fill="#7b929e" font-size="15">3</text>
     <text x="76" y="152" clip-path="url(#line-3)"><tspan fill="#c3a8ff">export</tspan> <tspan fill="#c3a8ff">function</tspan> <tspan fill="#8bceff">ProjectCard</tspan>(props: <tspan fill="#8bceff">Props</tspan>) {</text>
     <text x="51" y="174" text-anchor="end" fill="#7b929e" font-size="15">4</text>
-    <text x="76" y="174" clip-path="url(#line-4)">  <tspan fill="#c3a8ff">const</tspan> { name, stack } = props;</text>
+    <text x="98" y="174" clip-path="url(#line-4)"><tspan fill="#c3a8ff">const</tspan> { name, stack } = props;</text>
     <text x="51" y="196" text-anchor="end" fill="#7b929e" font-size="15">5</text>
-    <text x="76" y="196" clip-path="url(#line-5)">  <tspan fill="#c3a8ff">return</tspan> (</text>
+    <text x="98" y="196" clip-path="url(#line-5)"><tspan fill="#c3a8ff">return</tspan> (</text>
     <text x="51" y="218" text-anchor="end" fill="#7b929e" font-size="15">6</text>
-    <text x="76" y="218" clip-path="url(#line-6)">    <tspan fill="#85e3bc">&lt;article&gt;</tspan></text>
+    <text x="120" y="218" clip-path="url(#line-6)"><tspan fill="#85e3bc">&lt;article&gt;</tspan></text>
     <text x="51" y="240" text-anchor="end" fill="#7b929e" font-size="15">7</text>
-    <text x="76" y="240" clip-path="url(#line-7)">      <tspan fill="#85e3bc">&lt;h2&gt;</tspan>{name}<tspan fill="#85e3bc">&lt;/h2&gt;</tspan></text>
+    <text x="142" y="240" clip-path="url(#line-7)"><tspan fill="#85e3bc">&lt;h2&gt;</tspan>{name}<tspan fill="#85e3bc">&lt;/h2&gt;</tspan></text>
     <text x="51" y="262" text-anchor="end" fill="#7b929e" font-size="15">8</text>
-    <text x="76" y="262" clip-path="url(#line-8)">      <tspan fill="#85e3bc">&lt;p&gt;</tspan>{stack}<tspan fill="#85e3bc">&lt;/p&gt;</tspan></text>
+    <text x="142" y="262" clip-path="url(#line-8)"><tspan fill="#85e3bc">&lt;p&gt;</tspan>{stack}<tspan fill="#85e3bc">&lt;/p&gt;</tspan></text>
     <text x="51" y="284" text-anchor="end" fill="#7b929e" font-size="15">9</text>
-    <text x="76" y="284" clip-path="url(#line-9)">    <tspan fill="#85e3bc">&lt;/article&gt;</tspan></text>
+    <text x="120" y="284" clip-path="url(#line-9)"><tspan fill="#85e3bc">&lt;/article&gt;</tspan></text>
     <text x="51" y="306" text-anchor="end" fill="#7b929e" font-size="15">10</text>
-    <text x="76" y="306" clip-path="url(#line-10)">  );</text>
+    <text x="98" y="306" clip-path="url(#line-10)">);</text>
     <text x="51" y="328" text-anchor="end" fill="#7b929e" font-size="15">11</text>
     <text x="76" y="328" clip-path="url(#line-11)">}</text>
     <text x="36" y="374" fill="#9ab9c4" font-size="14">TypeScript React</text>
