@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-labelledby="title">
+  <title id="title">Shehab AbdElRahaman, frontend developer</title>
+  <defs>
+    <linearGradient id="background" x1="0%" x2="100%" y1="0%" y2="30%">
+      <stop offset="0%" stop-color="#0c1321"/>
+      <stop offset="100%" stop-color="#113333"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0H24" fill="none" stroke="#6eb7aa" stroke-opacity=".17"/>
+    </pattern>
+    <clipPath id="bounds"><rect x="1" y="1" width="1278" height="338" rx="23"/></clipPath>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="1280" height="340" fill="url(#background)"/>
+    <rect x="842" width="438" height="340" fill="url(#grid)"/>
+  </g>
+  <rect x="1" y="1" width="1278" height="338" rx="23" fill="none" stroke="#2c5151" stroke-width="2"/>
+  <text x="69" y="95" fill="#77e6bb" font-family="Consolas,monospace" font-size="30">~/shehvb</text>
+  <text x="66" y="182" fill="#f2f8fa" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700">Shehab AbdElRahaman</text>
+  <text x="70" y="243" fill="#b6d0d5" font-family="Segoe UI,Arial,sans-serif" font-size="35">Frontend developer</text>
+  <rect x="912" y="57" width="280" height="197" rx="19" fill="#163637" stroke="#315653" stroke-width="1.5"/>
+  <rect x="880" y="83" width="279" height="196" rx="19" fill="#0e202a" stroke="#44756e" stroke-width="1.5"/>
+  <path d="M880 123H1159" stroke="#355759"/>
+  <circle cx="904" cy="105" r="3.5" fill="#72deb5"/>
+  <circle cx="918" cy="105" r="3.5" fill="#48716f"/>
+  <circle cx="932" cy="105" r="3.5" fill="#48716f"/>
+  <path d="m987 184-22 18 22 18m66-36 22 18-22 18m-19-45-28 55" fill="none" stroke="#77e6bb" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+</svg>
