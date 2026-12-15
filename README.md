@@ -16,3 +16,7 @@ I build web interfaces for e-learning and e-commerce, with a focus on reusable c
 - **[GROW](https://github.com/shehvb/Grow-frontend)** — An education platform with student quizzes, course tools for teachers, and progress reports for parents.
 - **[E-commerce App](https://github.com/shehvb/E-commerce-app)** — A storefront with product search, product pages, a shopping cart, and a checkout flow.
 - **[Movie App](https://github.com/shehvb/Movie-app)** — A responsive movie search interface that fetches results from an API.
+
+## Contribution snake
+
+![Animated contribution snake, eating the busiest days first](./contribution-snake.svg)
