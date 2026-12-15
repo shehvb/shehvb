@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-labelledby="title">
   <title id="title">Shehab AbdElRahaman, frontend developer</title>
+  <style>
+    .caret { animation: caret 1.65s ease-in-out 6; }
+    .code { stroke-dasharray: 180; animation: draw 1.6s ease-out both; }
+    @keyframes caret { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+    @keyframes draw { from { stroke-dashoffset: 180; opacity: .25; } to { stroke-dashoffset: 0; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .caret, .code { animation: none; } }
+  </style>
   <defs>
     <linearGradient id="background" x1="0%" x2="100%" y1="0%" y2="30%">
       <stop offset="0%" stop-color="#0c1321"/>
@@ -16,6 +23,7 @@
   </g>
   <rect x="1" y="1" width="1278" height="338" rx="23" fill="none" stroke="#2c5151" stroke-width="2"/>
   <text x="69" y="95" fill="#77e6bb" font-family="Consolas,monospace" font-size="30">~/shehvb</text>
+  <rect class="caret" x="207" y="75" width="10" height="22" rx="2" fill="#77e6bb"/>
   <text x="66" y="182" fill="#f2f8fa" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700">Shehab AbdElRahaman</text>
   <text x="70" y="243" fill="#b6d0d5" font-family="Segoe UI,Arial,sans-serif" font-size="35">Frontend developer</text>
   <rect x="912" y="57" width="280" height="197" rx="19" fill="#163637" stroke="#315653" stroke-width="1.5"/>
@@ -24,5 +32,5 @@
   <circle cx="904" cy="105" r="3.5" fill="#72deb5"/>
   <circle cx="918" cy="105" r="3.5" fill="#48716f"/>
   <circle cx="932" cy="105" r="3.5" fill="#48716f"/>
-  <path d="m987 184-22 18 22 18m66-36 22 18-22 18m-19-45-28 55" fill="none" stroke="#77e6bb" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <path class="code" d="m987 184-22 18 22 18m66-36 22 18-22 18m-19-45-28 55" fill="none" stroke="#77e6bb" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
 </svg>
