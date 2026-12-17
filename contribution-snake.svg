@@ -387,6 +387,7 @@
   <rect x="976" y="130" width="12" height="12" rx="3" fill="#1c343c"/>
   <rect x="976" y="148" width="12" height="12" rx="3" fill="#1c343c"/>
   <rect x="976" y="166" width="12" height="12" rx="3" fill="#1c343c"/>
+  <rect x="976" y="184" width="12" height="12" rx="3" fill="#1c343c"/>
   <rect class="food" x="850" y="148" width="12" height="12" rx="3" fill="#77e6bb"><title>2026-10-27: 21</title><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.092763;0.097763;1" dur="36s" repeatCount="indefinite"/></rect>
   <rect class="food" x="940" y="184" width="12" height="12" rx="3" fill="#77e6bb"><title>2026-12-03: 16</title><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.106579;0.111579;1" dur="36s" repeatCount="indefinite"/></rect>
   <rect class="food" x="850" y="184" width="12" height="12" rx="3" fill="#77e6bb"><title>2026-10-29: 14</title><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.120395;0.125395;1" dur="36s" repeatCount="indefinite"/></rect>
